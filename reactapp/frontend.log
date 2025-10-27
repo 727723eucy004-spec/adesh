@@ -1,0 +1,31 @@
+
+> reactapp@0.1.0 start /home/coder/project/workspace/reactapp
+> BROWSER=none PORT=8081 react-scripts start --disable-host-check --host 0.0.0.0
+
+(node:6131) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:6131) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+
+Compiled successfully!
+
+You can now view reactapp in the browser.
+
+  Local:            http://localhost:8081
+  On Your Network:  http://10.80.55.195:8081
+
+Note that the development build is not optimized.
+To create a production build, use npm run build.
+
+webpack compiled successfully
+The build failed because the process exited too early. This probably means the system ran out of memory or someone called `kill -9` on the process.
+npm ERR! code ELIFECYCLE
+npm ERR! errno 1
+npm ERR! reactapp@0.1.0 start: `BROWSER=none PORT=8081 react-scripts start --disable-host-check --host 0.0.0.0`
+npm ERR! Exit status 1
+npm ERR! 
+npm ERR! Failed at the reactapp@0.1.0 start script.
+npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /home/coder/.npm/_logs/2025-10-27T05_17_08_981Z-debug.log

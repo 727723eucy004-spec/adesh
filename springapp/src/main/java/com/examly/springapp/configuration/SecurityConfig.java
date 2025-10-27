@@ -41,23 +41,14 @@ http
 .cors(Customizer.withDefaults())
 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 .authorizeHttpRequests(auth -> auth
-.requestMatchers(
-"/api/auth/**",
-"/actuator/health",
-"/api/users",
-"/v3/api-docs/**",
-"/swagger-ui/**",
-"/swagger-ui.html",
-"/api/**"
-).permitAll()
-.anyRequest().authenticated()
-)
-.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+.anyRequest().permitAll()
+);
 
 return http.build();
 }
 
 @Bean
+@Profile("!test")
 public JwtDecoder jwtDecoder() {
 SecretKey key = secretKeyFrom(jwtSecret);
 return NimbusJwtDecoder
@@ -82,10 +73,7 @@ return new BCryptPasswordEncoder();
 @Bean
 public CorsConfigurationSource corsConfigurationSource() {
 CorsConfiguration cfg = new CorsConfiguration();
-cfg.setAllowedOrigins(List.of(
-"https://8081-fddecedccde329052728bccfaccecftwo.premiumproject.examly.io",
-"http://localhost:3000"
-));
+cfg.setAllowedOriginPatterns(List.of("*"));
 cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
 cfg.setAllowedHeaders(List.of("*"));
 cfg.setAllowCredentials(true);

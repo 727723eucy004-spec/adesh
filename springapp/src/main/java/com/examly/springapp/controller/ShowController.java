@@ -1,6 +1,7 @@
 package com.examly.springapp.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.examly.springapp.model.Show;
 import com.examly.springapp.service.ShowService;
@@ -13,28 +14,38 @@ public class ShowController {
     @Autowired
     private ShowService showService;
 
+    @GetMapping
+    public ResponseEntity<String> root() {
+        return ResponseEntity.ok("Show API is running");
+    }
+
     @PostMapping("/addShow")
-    public Show addShow(@RequestBody Show show) {
-        return showService.saveShow(show);
+    public ResponseEntity<Show> addShow(@RequestBody Show show) {
+        Show savedShow = showService.saveShow(show);
+        return ResponseEntity.ok(savedShow);
     }
 
     @GetMapping("/allShows")
-    public List<Show> getAllShows() {
-        return showService.getAllShows();
+    public ResponseEntity<List<Show>> getAllShows() {
+        List<Show> shows = showService.getAllShows();
+        return ResponseEntity.ok(shows);
     }
 
     @GetMapping("/byGenre")
-    public List<Show> getShowsByGenre(@RequestParam String genre) {
-        return showService.getShowsByGenre(genre);
+    public ResponseEntity<List<Show>> getShowsByGenre(@RequestParam String genre) {
+        List<Show> shows = showService.getShowsByGenre(genre);
+        return ResponseEntity.ok(shows);
     }
 
     @GetMapping("/sortedByRating")
-    public List<Show> getShowsSortedByRating() {
-        return showService.getShowsSortedByRating();
+    public ResponseEntity<List<Show>> getShowsSortedByRating() {
+        List<Show> shows = showService.getShowsSortedByRating();
+        return ResponseEntity.ok(shows);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteShow(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteShow(@PathVariable Long id) {
         showService.deleteShow(id);
+        return ResponseEntity.ok().build();
     }
 }
